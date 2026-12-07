@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Try text-to-speech with locally installed voices in your browser.">
+<title>Yamini Voice Demo</title>
+<style>
+:root{color-scheme:light dark;--bg:#edf3f0;--card:#fff;--fg:#142b25;--muted:#415750;--line:#b6c8c0;--accent:#075b48;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#151b19;--card:#232c28;--fg:#e5efeb;--muted:#b7c9c1;--line:#5f746a;--accent:#98e6c6;--on:#11251f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{width:min(720px,calc(100% - 32px));margin:clamp(24px,6vw,80px) auto}
+.kicker{letter-spacing:.13em;text-transform:uppercase;font-size:.78rem;color:var(--accent);font-weight:750}
+h1{font-size:clamp(2rem,7vw,3.8rem);letter-spacing:-.05em;line-height:1.04;margin:.25em 0}
+p,small{color:var(--muted)}section{margin-top:24px;padding:clamp(16px,4vw,30px);border:1px solid var(--line);border-radius:20px;background:var(--card)}
+label{display:block;font-weight:650;margin-bottom:6px}textarea,select,button{font:inherit;color:inherit}
+textarea,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+textarea{min-height:145px;resize:vertical}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin:12px 0 18px}
+.controls{display:flex;gap:8px;flex-wrap:wrap}button{border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:hover:not(:disabled){box-shadow:0 3px 12px #00865c35}button:disabled,select:disabled{opacity:.55;cursor:not-allowed}
+.primary{border-color:var(--accent);background:var(--accent);color:var(--on);font-weight:700}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}a{color:var(--accent)}#status{min-height:3em;margin-bottom:0}
+</style>
+<script defer src="demo.js"></script>
+</head>
+<body><main>
+<header><div class="kicker">Open-source browser demo</div><h1>Yamini Voice</h1><p>Hear your text using voices installed on your device.</p></header>
+<section aria-label="Speech demo">
+<div class="grid"><div><label for="sample">Sample text</label><select id="sample"><option value="">Choose a sample</option><option value="en">English</option><option value="fr">French</option><option value="fa">Dari</option><option value="ps">Pashto</option></select></div>
+<div><label for="voice">Local voice</label><select id="voice" disabled></select></div></div>
+<label for="text">Text to read</label><textarea id="text" rows="5" dir="auto" maxlength="1500" aria-describedby="hint">Welcome to the Yamini Voice demo. Choose a voice, then press Play.</textarea>
+<small id="hint">A sample does not install a voice. Only local voices reported by your browser are listed.</small>
+<div class="grid"><div><label for="rate">Speed: <output id="speed" for="rate">1.0×</output></label><input id="rate" type="range" min="0.5" max="1.5" step="0.1" value="1"></div></div>
+<div class="controls"><button type="button" class="primary" id="play" disabled>▶ Play</button><button type="button" id="pause" disabled>Pause</button><button type="button" id="stop" disabled>Stop</button></div>
+<p id="status" role="status">Looking for local voices…</p>
+<noscript><p>Enable JavaScript to use speech playback.</p></noscript>
+</section>
+<p>This demo does not connect to Yamini Voice. For the hosted product, <a href="https://voice.chatyamini.com/">open the full voice studio</a>.</p>
+</main></body></html>
