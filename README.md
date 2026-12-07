@@ -1,6 +1,6 @@
 # Yamini Voice Demo
 
-A standalone, open-source text-to-speech playground. Open `index.html` in a recent browser, type or paste sample text, select a locally installed voice, and press **Play**. No account, API key, installation, or server is required.
+A standalone, open-source text-to-speech playground. [Try the live demo](https://yaahmadi.github.io/yamini-voice-demo/), or open `index.html` locally. Type or paste text, select a locally installed voice, and press **Play**. No account, API key, installation, or server is required.
 
 - Supports any local voice exposed by the browser. The sample text covers English, French, Dari and Pashto; selecting a sample does not install a matching voice.
 - The demo uses the browser's Web Speech API and selects only voices reported as local by the browser. The page makes no network requests for speech and does not store or upload your text.
